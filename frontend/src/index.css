@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream-canvas text-ink-text font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-forest-green text-cream-canvas px-6 py-3 rounded-card font-medium transition-all hover:opacity-90 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply bg-white text-forest-green border border-border-grey px-5 py-2.5 rounded-card font-medium transition-all hover:bg-mint-kiss;
+  }
+  .card-mint {
+    @apply bg-mint-glaze rounded-card p-10;
+  }
+  .card-slate {
+    @apply bg-slate-mist rounded-card p-10;
+  }
+  .card-keylime {
+    @apply bg-keylime-wash rounded-card p-10;
+  }
+  .card-white {
+    @apply bg-white rounded-card p-10 border border-border-grey;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-border-grey rounded-card text-ink-text placeholder-dark-charcoal/50 focus:outline-none focus:ring-2 focus:ring-forest-green/20 focus:border-forest-green transition-all;
+  }
+  .pill-badge {
+    @apply inline-flex items-center px-3.5 py-1.5 bg-cream-canvas text-forest-green rounded-full text-sm font-medium border border-border-grey;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #b1dbb8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f3e17;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
