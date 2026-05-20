@@ -41,16 +41,19 @@
 
 ### 前置要求
 
-- Python 3.9+
+- Python 3.9+（**主服务**，用于 FastAPI 后端）
+- **Python 3.12**（**MinerU 解析服务专用**）
 - Node.js 18+
 - 一个 LLM API 密钥（DeepSeek / 通义千问 / 月之暗面均可）
 
 ### 1. 克隆项目
 
 ```bash
-git clone <你的仓库地址>
-cd finance-rag
+git clone https://github.com/wendy57h/financial-rag.git
+cd financial-rag
 ```
+
+> 注：`mineru/` 和 `mineru_venv/` 因体积过大未包含在仓库中，需单独安装（见步骤3）。
 
 ### 2. 配置 LLM API 密钥
 
@@ -84,22 +87,23 @@ LLM_PROVIDER=deepseek
 | `kimi` | https://api.moonshot.cn/v1 | kimi-k2.6 |
 | `kimi-code` | https://api.kimi.com/coding/v1 | kimi-for-coding |
 
-### 3. 启动 MinerU 解析服务（PDF 解析需要）
+### 3. 安装并启动 MinerU 解析服务（必须）
 
-MinerU 需要单独的 Python 3.12 环境：
+**MinerU 是必需的依赖**，用于高精度 PDF 解析（表格、图片、标题识别）。一键安装：
 
 ```bash
-# 安装 MinerU（首次）
-cd mineru
-python3.12 -m venv ../mineru_venv
-source ../mineru_venv/bin/activate
-pip install -e .
-
-# 启动 MinerU API 服务（保持运行）
-python -m mineru.cli.fast_api --host 127.0.0.1 --port 55556
+./setup-mineru.sh
 ```
 
-> 如果不需要 PDF 解析，系统会自动 fallback 到 PyMuPDF，但表格/图片识别精度会降低。
+此脚本会自动：
+1. 检查 Python 3.12 是否已安装
+2. 克隆 MinerU 官方仓库
+3. 创建 Python 3.12 虚拟环境并安装依赖
+4. 启动 MinerU 服务（端口 55556）
+
+> 首次运行需要几分钟下载安装。后续启动直接运行 `./setup-mineru.sh` 即可。
+>
+> 主服务会自动检测 MinerU 是否运行。如果未启动，系统会 fallback 到 PyMuPDF，但表格和图片识别精度会显著降低。
 
 ### 4. 启动主服务
 
